@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Jemarimatika — Klasifikasi Angka Jarimatika 1–9</title>
+  <meta name="description" content="Klasifikasi angka jarimatika 1–9 dari foto tangan menggunakan Convolutional Neural Network dengan Backpropagation. Diproses langsung di perangkat Anda." />
+  <meta name="theme-color" content="#16365C" />
+  <link rel="icon" href="./assets/img/logo.svg" type="image/svg+xml" />
+  <link rel="preload" href="./assets/fonts/nunito-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./assets/fonts/nunito-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+<body>
+  <!-- Splash / loading screen -->
+  <div id="splash" role="status" aria-live="polite">
+    <div class="splash-inner">
+      <svg class="splash-logo" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="17" fill="#2E6BB0" />
+        <g transform="translate(4.2 1.5)">
+          <g transform="rotate(-38 22.5 40.5)"><rect class="sl-jari" x="19" y="22.5" width="7" height="18" rx="3.5" fill="#F5A97F" /></g>
+          <rect class="sl-jari j1" x="19.5" y="16" width="6" height="21" rx="3" fill="#F4F8FD" />
+          <rect class="sl-jari j2" x="26.5" y="11.5" width="6" height="25.5" rx="3" fill="#F4F8FD" />
+          <rect class="sl-jari j3" x="33.5" y="13.5" width="6" height="23.5" rx="3" fill="#F4F8FD" />
+          <rect class="sl-jari j4" x="40.5" y="19" width="6" height="18" rx="3" fill="#F4F8FD" />
+          <path d="M19.5 33H46.5V40A10.5 10.5 0 0 1 36 50.5H30A10.5 10.5 0 0 1 19.5 40Z" fill="#F4F8FD" />
+        </g>
+      </svg>
+      <h1 class="splash-title">Jemari<span>matika</span></h1>
+      <p class="splash-sub">Klasifikasi angka jarimatika 1–9</p>
+      <div class="splash-progress" aria-hidden="true"><span id="splash-bar"></span></div>
+      <p class="splash-status" id="splash-status">Memuat model…</p>
+      <button class="btn btn-light btn-sm splash-retry" id="splash-retry" hidden>Coba lagi</button>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-row">
+      <a href="#/" class="brand">
+        <svg viewBox="0 0 64 64" class="brand-mark" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="17" fill="#2E6BB0"/><g transform="translate(4.2 1.5)"><g transform="rotate(-38 22.5 40.5)"><rect x="19" y="22.5" width="7" height="18" rx="3.5" fill="#F5A97F"/></g><path d="M19.5 33H46.5V40A10.5 10.5 0 0 1 36 50.5H30A10.5 10.5 0 0 1 19.5 40Z" fill="#F4F8FD"/><rect x="19.5" y="16" width="6" height="21" rx="3" fill="#F4F8FD"/><rect x="26.5" y="11.5" width="6" height="25.5" rx="3" fill="#F4F8FD"/><rect x="33.5" y="13.5" width="6" height="23.5" rx="3" fill="#F4F8FD"/><rect x="40.5" y="19" width="6" height="18" rx="3" fill="#F4F8FD"/></g></svg>
+        <span class="brand-text">Jemari<b>matika</b><span class="visually-hidden"> — Beranda</span></span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
+        <a href="#/" data-route="/">Beranda</a>
+        <a href="#/tentang" data-route="/tentang">Tentang</a>
+        <a href="#/klasifikasi" data-route="/klasifikasi">Klasifikasi</a>
+        <a href="#/hasil" data-route="/hasil" id="nav-hasil">Hasil</a>
+        <a href="#/klasifikasi" class="btn btn-primary btn-sm nav-cta">Mulai klasifikasi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div id="view" class="view"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p><b>Jemarimatika</b> · Proyek Akhir Jaringan Syaraf Tiruan · Kelompok 5</p>
+      <p class="muted">Gambar diproses langsung di perangkat Anda dan tidak dikirim ke server mana pun.</p>
+    </div>
+  </footer>
+
+  <div class="toast-wrap" id="toasts" aria-live="polite"></div>
+
+  <noscript><div class="noscript">Website ini membutuhkan JavaScript. Aktifkan JavaScript pada browser Anda.</div></noscript>
+  <script type="module" src="./assets/js/app.js"></script>
+</body>
+</html>
